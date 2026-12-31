@@ -28,10 +28,10 @@
     "devices": "Redmi 3S / 3X, Redmi 4, Redmi 4X, Redmi 4A, Redmi 5A, Redmi Note 5A / Y1 (MSM8937)"
   },
   {
-    "maintainer": "samakshkambxj",
-    "maintainer_link": "https://github.com/samakshkambxj",
+    "maintainer": "zer0static",
+    "maintainer_link": "https://github.com/zer0static",
     "kernel_name": "Origin-Kernel",
-    "kernel_link": "https://github.com/samakshkambxj/Origin-Kernel",
+    "kernel_link": "https://github.com/zer0static/Origin-Kernel",
     "devices": "CMF Phone 1 (Tetris), CMF Phone 2 Pro (Galaga), Nothing Phone (3a) Lite (Galaxian)"
   }
 ]
