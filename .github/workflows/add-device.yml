@@ -64,13 +64,13 @@ jobs:
             Closes #${{ github.event.issue.number }}
 
       - name: Comment the PR creation failure
-        if: failure() && steps.parse.outcome == 'success' && steps.parse.outputs.changed == 'true'
+        if: always() && steps.pr.outcome == 'failure' && steps.parse.outcome == 'success' && steps.parse.outputs.changed == 'true'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           ISSUE: ${{ github.event.issue.number }}
           BRANCH: add-device-${{ github.event.issue.number }}
         run: |
-          gh issue comment "$ISSUE" --body "Thanks! The entry was prepared on branch '$BRANCH', but I could not open a pull request automatically (GitHub Actions may not be permitted to create PRs - check Settings > Actions > General > Workflow permissions). A maintainer can open it manually: https://github.com/${{ github.repository }}/compare/main...$BRANCH"
+          gh issue comment "$ISSUE" --repo "${{ github.repository }}" --body "Thanks! Adding this entry automatically failed while opening a pull request (GitHub Actions may not be permitted to create PRs - check Settings > Actions > General > Workflow permissions). If branch '$BRANCH' was pushed, a maintainer can open it manually: https://github.com/${{ github.repository }}/compare/main...$BRANCH - otherwise, enable the permission and remove and re-add the \`add-device\` label to retry."
 
       - name: Comment the pull request link
         if: steps.parse.outcome == 'success' && steps.pr.outputs.pull-request-url != ''
